@@ -84,3 +84,9 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Kotlin Gradle plugin
+.kotlin/
+
+# Figma exports in project root (do not ignore app/src/main/assets/)
+/assets/
