@@ -1,8 +1,6 @@
 package com.example.playlistmaker
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -39,11 +37,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.rememberNavController
+import com.example.playlistmaker.ui.theme.HeaderBlue
+import com.example.playlistmaker.ui.theme.IconSecondary
+import com.example.playlistmaker.ui.theme.TextPrimary
+import androidx.compose.ui.res.stringResource
 
-// Ориентировочные цвета по скриншоту 1. Главная.png (при необходимости уточните в Figma)
-private val HeaderBlue = Color(0xFF3772E7)
-private val TextPrimary = Color(0xFF1A1B22)
-private val ChevronGray = Color(0xFFAEAFB4)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,30 +50,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                MainScreen(
-                    onSearchClick = {
-                        // Задача 2: вместо Toast переход на SearchActivity
-                        startActivity(Intent(this, SearchActivity::class.java))
-                    },
-                    onPlaylistsClick = {
-                        Toast.makeText(
-                            this,
-                            "Нажата кнопка \"Плейлисты\"",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    },
-                    onFavoritesClick = {
-                        Toast.makeText(
-                            this,
-                            "Нажата кнопка \"Избранное\"",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    },
-                    onSettingsClick = {
-                        // Задача 2: вместо Toast переход на SettingsActivity
-                        startActivity(Intent(this, SettingsActivity::class.java))
-                    }
-                )
+                val navController = rememberNavController()
+                PlaylistHost(navController = navController)
             }
         }
     }
@@ -99,7 +76,7 @@ fun MainScreen(
                 .padding(horizontal = 16.dp, vertical = 14.dp)
         ) {
             Text(
-                text = "Playlist Maker",
+                text = stringResource(R.string.app_name),
                 color = Color.White,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Medium
@@ -118,48 +95,48 @@ fun MainScreen(
                     .padding(top = 8.dp)
             ) {
                 MenuItemRow(
-                    title = "Поиск",
+                    title = stringResource(R.string.search_title),
                     onClick = onSearchClick,
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Поиск",
+                            contentDescription = stringResource(R.string.search_title),
                             tint = TextPrimary,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 )
                 MenuItemRow(
-                    title = "Плейлисты",
+                    title = stringResource(R.string.playlists_title),
                     onClick = onPlaylistsClick,
                     icon = {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_library),
-                            contentDescription = "Плейлисты",
+                            contentDescription = stringResource(R.string.playlists_title),
                             tint = TextPrimary,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 )
                 MenuItemRow(
-                    title = "Избранное",
+                    title = stringResource(R.string.favorites_title),
                     onClick = onFavoritesClick,
                     icon = {
                         Icon(
                             imageVector = Icons.Outlined.FavoriteBorder,
-                            contentDescription = "Избранное",
+                            contentDescription = stringResource(R.string.favorites_title),
                             tint = TextPrimary,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 )
                 MenuItemRow(
-                    title = "Настройки",
+                    title = stringResource(R.string.settings_title),
                     onClick = onSettingsClick,
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = "Настройки",
+                            contentDescription = stringResource(R.string.settings_title),
                             tint = TextPrimary,
                             modifier = Modifier.size(24.dp)
                         )
@@ -196,7 +173,7 @@ private fun MenuItemRow(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = ChevronGray,
+            tint = IconSecondary,
             modifier = Modifier.size(24.dp)
         )
     }
