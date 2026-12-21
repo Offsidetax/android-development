@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">Playlist Maker</string>
+
+    <!-- Поиск -->
+    <string name="search_title">Поиск</string>
+    <string name="search_placeholder">Поиск</string>
+    <string name="search_icon_description">Искать</string>
+    <string name="clear_icon_description">Очистить</string>
+    <string name="back_button_description">Назад</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="dark_theme">Тёмная тема</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="support">Написать разработчикам</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+
+    <!-- Данные для Intent на экране настроек -->
+    <string name="share_app_message">Привет! Попробуй приложение Playlist Maker</string>
+    <string name="support_email">dspichek@bk.ru</string>
+    <string name="support_email_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="support_email_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="user_agreement_url">https://yandex.ru/legal/practicum_offer/ru/</string>
+
+    <!-- Сообщение, если на устройстве нет подходящего приложения -->
+    <string name="no_app_found">Подходящее приложение не найдено</string>
+
+    <!-- Главный экран -->
+    <string name="playlists_title">Плейлисты</string>
+    <string name="favorites_title">Избранное</string>
+    <string name="playlists_clicked_message">Нажата кнопка \"Плейлисты\"</string>
+    <string name="favorites_clicked_message">Нажата кнопка \"Избранное\"</string>
 </resources>
