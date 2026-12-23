@@ -1,4 +1,4 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,10 +20,10 @@ class SearchActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Box(
-                    modifier = Modifier
+                    modifier = Modifier.Companion
                         .fillMaxSize()
                         .safeDrawingPadding(),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Companion.Center
                 ) {
                     Text(text = "Поиск", fontSize = 24.sp)
                 }

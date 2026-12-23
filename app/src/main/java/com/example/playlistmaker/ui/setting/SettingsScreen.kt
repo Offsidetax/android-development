@@ -1,4 +1,4 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.setting
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -30,10 +30,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,16 +41,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.playlistmaker.R
 import com.example.playlistmaker.ui.theme.HeaderBlue
 import com.example.playlistmaker.ui.theme.IconSecondary
 import com.example.playlistmaker.ui.theme.SearchFieldBg
 import com.example.playlistmaker.ui.theme.SwitchTrackBlue
 import com.example.playlistmaker.ui.theme.TextPrimary
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 @Composable
 fun SettingsScreen(
     onBackClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier.Companion
 ) {
     val context = LocalContext.current
 
@@ -68,17 +69,17 @@ fun SettingsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.Companion.White)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
         // Верхняя панель: стрелка назад и заголовок «Настройки»
         Row(
-            modifier = Modifier
+            modifier = Modifier.Companion
                 .fillMaxWidth()
                 .height(56.dp)
                 .padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Companion.CenterVertically
         ) {
             IconButton(onClick = onBackClick) {
                 Icon(
@@ -87,25 +88,25 @@ fun SettingsScreen(
                     tint = TextPrimary
                 )
             }
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.Companion.width(12.dp))
             Text(
                 text = stringResource(R.string.settings_title),
                 color = TextPrimary,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Companion.Medium
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.Companion.height(16.dp))
 
         // Тёмная тема
         Row(
-            modifier = Modifier
+            modifier = Modifier.Companion
                 .fillMaxWidth()
                 .height(60.dp)
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Companion.CenterVertically
         ) {
             Text(
                 text = stringResource(R.string.dark_theme),
@@ -118,10 +119,10 @@ fun SettingsScreen(
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = HeaderBlue,
                     checkedTrackColor = SwitchTrackBlue,
-                    checkedBorderColor = Color.Transparent,
+                    checkedBorderColor = Color.Companion.Transparent,
                     uncheckedThumbColor = IconSecondary,
                     uncheckedTrackColor = SearchFieldBg,
-                    uncheckedBorderColor = Color.Transparent
+                    uncheckedBorderColor = Color.Companion.Transparent
                 )
             )
         }
@@ -141,7 +142,7 @@ fun SettingsScreen(
                     imageVector = Icons.Default.Share,
                     contentDescription = null,
                     tint = IconSecondary,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.Companion.size(24.dp)
                 )
             }
         )
@@ -163,7 +164,7 @@ fun SettingsScreen(
                     imageVector = Icons.Default.Email,
                     contentDescription = null,
                     tint = IconSecondary,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.Companion.size(24.dp)
                 )
             }
         )
@@ -183,7 +184,7 @@ fun SettingsScreen(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
                     tint = IconSecondary,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.Companion.size(24.dp)
                 )
             }
         )
@@ -197,13 +198,13 @@ private fun SettingsItemRow(
     trailingIcon: @Composable () -> Unit
 ) {
     Row(
-        modifier = Modifier
+        modifier = Modifier.Companion
             .fillMaxWidth()
             .height(60.dp)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.Companion.CenterVertically
     ) {
         Text(
             text = title,
