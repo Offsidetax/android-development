@@ -17,6 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.playlistmaker.domain.model.Track
 import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
+import androidx.compose.ui.text.style.TextAlign
 
 @Composable
 fun DetailsScreen(
@@ -34,12 +35,14 @@ fun DetailsScreen(
         ) {
             Text(
                 text = track.trackName,
-                style = MaterialTheme.typography.headlineSmall
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = track.artistName,
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(

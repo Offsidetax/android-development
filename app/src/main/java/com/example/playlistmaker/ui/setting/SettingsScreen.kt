@@ -73,7 +73,6 @@ fun SettingsScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        // Верхняя панель: стрелка назад и заголовок «Настройки»
         Row(
             modifier = Modifier.Companion
                 .fillMaxWidth()
@@ -99,7 +98,6 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.Companion.height(16.dp))
 
-        // Тёмная тема
         Row(
             modifier = Modifier.Companion
                 .fillMaxWidth()
@@ -127,7 +125,6 @@ fun SettingsScreen(
             )
         }
 
-        // Поделиться приложением
         SettingsItemRow(
             title = stringResource(R.string.share_app),
             onClick = {
@@ -147,7 +144,6 @@ fun SettingsScreen(
             }
         )
 
-        // Написать разработчикам
         SettingsItemRow(
             title = stringResource(R.string.support),
             onClick = {
@@ -169,7 +165,6 @@ fun SettingsScreen(
             }
         )
 
-        // Пользовательское соглашение
         SettingsItemRow(
             title = stringResource(R.string.user_agreement),
             onClick = {
