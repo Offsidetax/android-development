@@ -21,7 +21,13 @@ class TracksRepositoryImpl(
         TrackDto(5, "Girl", "The Beatles", 138000L),
         TrackDto(6, "Michelle", "The Beatles", 167000L),
         TrackDto(7, "Eleanor Rigby", "The Beatles", 198000L),
-        TrackDto(8, "Come Together", "The Beatles", 259000L)
+        TrackDto(8, "Come Together", "The Beatles", 259000L),
+        TrackDto(9, "Me Against the Music (feat. Madonna)", "Britney Spears", 223000L),
+        TrackDto(10, "Bad Romance", "Lady Gaga", 294000L),
+        TrackDto(11, "Into You", "Ariana Grande", 244000L),
+        TrackDto(12, "Melatonin", "Tinashe", 190000L),
+        TrackDto(13, "Instant Crush (feat. Julian Casablancas)", "Daft Punk", 337000L),
+        TrackDto(14, "Feel Special", "TWICE", 207000L)
     )
 
     override fun searchTracks(expression: String): List<Track> {

@@ -65,6 +65,7 @@ import com.example.playlistmaker.ui.theme.SearchFieldBg
 import com.example.playlistmaker.ui.theme.TextPrimary
 import com.example.playlistmaker.ui.view_model.SearchState
 import com.example.playlistmaker.ui.view_model.SearchViewModel
+import androidx.compose.foundation.Image
 
 @Composable
 fun SearchScreen(
@@ -119,7 +120,7 @@ private fun SearchScreenContent(
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        // Верхняя панель: стрелка назад и заголовок «Поиск»
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -143,7 +144,6 @@ private fun SearchScreenContent(
             )
         }
 
-        // Поле поиска
         BasicTextField(
             value = query,
             onValueChange = onQueryChange,
@@ -331,11 +331,10 @@ private fun TrackListItem(
             .padding(horizontal = 13.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painter = painterResource(id = android.R.drawable.ic_menu_gallery),
+        Image(
+            painter = painterResource(id = R.drawable.ic_music),
             contentDescription = stringResource(R.string.track_cover_description),
-            modifier = Modifier.size(45.dp),
-            tint = IconSecondary
+            modifier = Modifier.size(45.dp)
         )
 
         Spacer(modifier = Modifier.width(8.dp))

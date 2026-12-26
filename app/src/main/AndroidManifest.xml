@@ -22,18 +22,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.activity.TrackActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.SearchActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.SettingsActivity"
-            android:exported="false" />
-
     </application>
 
 </manifest>
